@@ -66,7 +66,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   youtube-daily:
-    if: (github.event_name == 'schedule' && github.event.schedule != '0 */12 * * *') || (github.event_name == 'workflow_dispatch' && inputs.youtube_check)
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.youtube_check)
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -78,6 +78,13 @@ jobs:
       GOOGLE_TOKEN_PATH: token.json
       MAX_UPLOADS_PER_RUN: "1"
     steps:
+      - name: Record trigger receipt
+        env:
+          TRIGGER_CRON: ${{ github.event.schedule }}
+        run: |
+          echo "event=$GITHUB_EVENT_NAME"
+          echo "cron=$TRIGGER_CRON"
+          date -u
       - uses: actions/checkout@v6
         with:
           repository: quangnhat1504/youtube-auto-publisher
