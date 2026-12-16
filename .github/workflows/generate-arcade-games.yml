@@ -16,6 +16,11 @@ on:
   
   # Cho phép chạy thủ công từ tab Actions
   workflow_dispatch:
+    inputs:
+      youtube_check:
+        description: "Check YouTube fallback without publication"
+        type: boolean
+        default: false
   
   # Chạy ngay lập tức mỗi khi có commit mới push lên nhánh main
   push:
